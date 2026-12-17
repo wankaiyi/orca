@@ -60,6 +60,7 @@ import { setWorkspaceListRegionPresent } from '@/components/app-rail/workspace-l
 import { SidebarModalHost } from './SidebarModalHost'
 import { isWorkspaceBoardAvailable } from '../../../../shared/settings/workspace-board-availability'
 import { appStoreActions } from '@/store/actions'
+import { WorkhubSidebarHost } from '@/components/workhub/WorkhubSidebarHost'
 
 const SidebarBotsSection = lazyWithRetry(() =>
   import('@/components/bots/SidebarBotsSection').then((module) => ({
@@ -360,7 +361,9 @@ function Sidebar({
                       {activityInbox && sidebarBody === 'agents' ? null : (
                         <SidebarNav projectScoped={false} />
                       )}
-                      {sections}
+                      <WorkhubSidebarHost onSelectNode={closeWorkspaceBoard}>
+                        {sections}
+                      </WorkhubSidebarHost>
                     </>
                   )}
                 </SidebarContentViewport>
